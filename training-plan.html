@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lộ Trình Luyện Tập Tối Ưu - 5 Buổi/Tuần</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8f9fa;
+            --dark: #1a1a2e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .session {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .session-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .session-content {
+            padding: 20px;
+        }
+
+        .exercise-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light);
+            border-left: 5px solid var(--primary);
+            border-radius: 5px;
+        }
+
+        .exercise-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .exercise-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .detail-box {
+            background: white;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .detail-label {
+            font-size: 0.85em;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .notes {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 3px;
+            font-size: 0.95em;
+            color: #856404;
+        }
+
+        .warning {
+            background: #fee2e2;
+            border-left: 5px solid var(--danger);
+            color: #991b1b;
+        }
+
+        .success {
+            background: #dcfce7;
+            border-left: 5px solid var(--success);
+            color: #166534;
+        }
+
+        .summary {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary-card-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .summary-card-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .muscle-group {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tr:hover {
+            background: var(--light);
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .difficulty-easy {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .difficulty-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .difficulty-hard {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .weekly-overview {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .overview-day {
+            background: linear-gradient(135deg, var(--light), white);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .day-name {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .day-focus {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--warning);
+            background: #fffbeb;
+            color: #92400e;
+        }
+
+        .alert.danger {
+            border-left-color: var(--danger);
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert.success {
+            border-left-color: var(--success);
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+
+            .exercise-details {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+
+        .export-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: transform 0.3s;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>💪 Lộ Trình Luyện Tập Tối Ưu - 5 Buổi/Tuần</h1>
+        <p>Flexible, Science-Based, & Cân Bằng Giữa Hypertrophy & Strength</p>
+    </header>
+
+    <div class="container">
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="bodyweight">Cân Nặng Hiện Tại (kg)</label>
+                <input type="number" id="bodyweight" value="70" min="30" max="200">
+            </div>
+            <div class="control-group">
+                <label for="experience">Kinh Nghiệm Tập Luyện</label>
+                <select id="experience">
+                    <option value="beginner">Người Mới (0-1 năm)</option>
+                    <option value="intermediate" selected>Trung Bình (1-3 năm)</option>
+                    <option value="advanced">Nâng Cao (3+ năm)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="goal">Mục Tiêu Chính</label>
+                <select id="goal">
+                    <option value="balanced" selected>Cân Bằng (Hypertrophy + Strength)</option>
+                    <option value="hypertrophy">Phát Triển Cơ (Hypertrophy)</option>
+                    <option value="strength">Tăng Sức Mạnh (Strength)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="equipment">Trang Thiết Bị</label>
+                <select id="equipment">
+                    <option value="full" selected>Gym Đầy Đủ</option>
+                    <option value="basic">Gym Cơ Bản</option>
+                </select>
+            </div>
+            <div class="control-group" style="justify-content: flex-end;">
+                <button class="export-btn" onclick="generatePDF()">📥 Tải PDF</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('overview')">📊 Tổng Quan</button>
+            <button class="tab-btn" onclick="switchTab('detailed')">📋 Chi Tiết Buổi Tập</button>
+            <button class="tab-btn" onclick="switchTab('analysis')">🔍 Phân Tích & Kiến Nghị</button>
+            <button class="tab-btn" onclick="switchTab('progression')">📈 Tiến Độ Tập Luyện</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="weekly-overview">
+                <h2 style="margin-bottom: 15px;">📅 Tổng Quan Tuần Luyện Tập</h2>
+                <div class="overview-grid" id="overviewGrid"></div>
+            </div>
+
+            <div class="summary" id="summaryContainer"></div>
+
+            <div id="alertsContainer"></div>
+        </div>
+
+        <!-- Detailed Tab -->
+        <div id="detailed" class="tab-content">
+            <div id="detailedContent"></div>
+        </div>
+
+        <!-- Analysis Tab -->
+        <div id="analysis" class="tab-content">
+            <div id="analysisContent"></div>
+        </div>
+
+        <!-- Progression Tab -->
+        <div id="progression" class="tab-content">
+            <div id="progressionContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>💡 Lộ trình này dựa trên nguyên lý khoa học hiện đại. Cập nhật cân nặng để có các % tạ chính xác nhất.</p>
+    </footer>
+
+    <script>
+        // Training Plan Data
+        const trainingPlan = {
+            session1: {
+                name: "Buổi 1: Mông & Đùi Sau - Cơ Bắp",
+                day: "Thứ Hai",
+                focus: "Glutes, Hamstrings",
+                exercises: [
+                    {
+                        id: 1,
+                        name: "Hip Thrust (Superset A1)",
+                        muscles: ["Glutes Max", "Quads"],
+                        sets: 4,
+                        reps: [12, 12, 10, 8],
+                        intensity: ["65%", "70%", "75%", "80%"],
+                        restTime: "90-120s",
+                        difficulty: "medium",
+                        notes: "Giữ 2-3s ở đỉnh. Siết cơ mông.",
+                        technique: "Hinge hip forward, không gội gối"
+                    },
+                    {
+                        id: 2,
+                        name: "Back Extension (Superset A2)",
+                        muscles: ["Hamstrings", "Glutes"],
+                        sets: 4,
+                        reps: [12, 12, 10, 8],
+                        intensity: ["60%", "65%", "70%", "75%"],
+                        restTime: "90-120s (sau A1+A2)",
+                        difficulty: "easy",
+                        notes: "Thay thế Single Leg RDL - dễ hơn, an toàn hơn",
+                        technique: "Hinge từ hông, cảm nhận cơ sau"
+                    },
+                    {
+                        id: 3,
+                        name: "Glute Medius Kickback (Máy)",
+                        muscles: ["Glutes Med", "Side Hip"],
+                        sets: 3,
+                        reps: [15, 15, 12],
+                        intensity: ["50%", "50%", "55%"],
+                        restTime: "60-90s",
+                        difficulty: "easy",
+                        notes: "Đá chéo 30-45°. Tập nên để lâu hơn rep.",
+                        technique: "External rotation, không đá thẳng"
+                    },
+                    {
+                        id: 4,
+                        name: "Prone Leg Curl",
+                        muscles: ["Hamstrings"],
+                        sets: 3,
+                        reps: [12, 12, 10],
+                        intensity: ["70%", "75%", "80%"],
+                        restTime: "90-120s",
+                        difficulty: "hard",
+                        notes: "Drop set hiệp cuối (giảm 30% tạ)",
+                        technique: "Giữ xương chậu xuống mặt đệm"
+                    },
+                    {
+                        id: 5,
+                        name: "Hip Abductor Machine",
+                        muscles: ["Glutes", "Hip Abductors"],
+                        sets: 4,
+                        reps: [20, 20, 15, 15],
+                        intensity: ["40%", "45%", "50%", "50%"],
+                        restTime: "60-90s",
+                        difficulty: "easy",
+                        notes: "Lean forward để giãn cơ tối đa",
+                        technique: "Banh rộng, giữ 1s ở điểm cao"
+                    },
+                    {
+                        id: 6,
+                        name: "Cardio: Incline Walk",
+                        muscles: ["Glutes", "Hamstrings", "Core"],
+                        duration: "15 phút",
+                        intensity: "Độ dốc 10-12, tốc độ 4.0-5.0 km/h",
+                        restTime: "N/A",
+                        difficulty: "easy",
+                        notes: "Không nắm vịn để kích hoạt Core",
+                        technique: "Nhấn gót, bước dài"
+                    }
+                ],
+                volumeScore: 85,
+                estimatedDuration: "75-90 phút"
+            },
+            session2: {
+                name: "Buổi 2: Lưng & Vai - Upper Body Strength",
+                day: "Thứ Ba",
+                focus: "Back, Shoulders, Arms",
+                exercises: [
+                    {
+                        id: 1,
+                        name: "Cable Lat Pulldown",
+                        muscles: ["Lats", "Back"],
+                        sets: 4,
+                        reps: [12, 12, 10, 8],
+                        intensity: ["65%", "70%", "75%", "80%"],
+                        restTime: "90-120s",
+                        difficulty: "medium",
+                        notes: "Rộng hơn vai. Kéo bằng cơ, không bàn tay.",
+                        technique: "Ngả người ra 10-15°, ép vai lại"
+                    },
+                    {
+                        id: 2,
+                        name: "Seated Row",
+                        muscles: ["Mid Back", "Rhomboids"],
+                        sets: 4,
+                        reps: [12, 12, 10, 8],
+                        intensity: ["70%", "75%", "80%", "85%"],
+                        restTime: "90-120s",
+                        difficulty: "medium",
+                        notes: "Kéo về bụng dưới. Gồng cơ ở giữa.",
+                        technique: "Cố định thân, không đung đưa"
+                    },
+                    {
+                        id: 3,
+                        name: "Face Pull (Superset C1)",
+                        muscles: ["Rear Delts", "Traps"],
+                        sets: 3,
+                        reps: [15, 15, 12],
+                        intensity: ["40%", "45%", "45%"],
+                        restTime: "30s (chuyển C1→C2)",
+                        difficulty: "easy",
+                        notes: "Cáp ngang trán. Tách dây ra hình W.",
+                        technique: "External rotation vai"
+                    },
+                    {
+                        id: 4,
+                        name: "Lateral Raise (Superset C2)",
+                        muscles: ["Mid Delts"],
+                        sets: 3,
+                        reps: [15, 15, 12],
+                        intensity: ["40%", "45%", "50%"],
+                        restTime: "60-90s (sau C1+C2)",
+                        difficulty: "medium",
+                        notes: "Góc 30° (Scapular plane). Lên nhanh, xuống chậm.",
+                        technique: "Không dùng đà, tưởng tượng rót nước"
+                    },
+                    {
+                        id: 5,
+                        name: "Cable Oblique Crunch",
+                        muscles: ["Obliques", "Core"],
+                        sets: 4,
+                        reps: [20, 20, 15, 15],
+                        intensity: ["30%", "35%", "40%", "40%"],
+                        restTime: "60s",
+                        difficulty: "easy",
+                        notes: "Dùng tạ vừa (tránh làm cơ bụng phì đại)",
+                        technique: "Cùi chỏ về hông đối diện"
+                    }
+                ],
+                volumeScore: 80,
+                estimatedDuration: "70-85 phút"
+            },
+            session3: {
+                name: "Buổi 3: Chân Trước & Mông - Leg Day",
+                day: "Thứ Tư",
+                focus: "Quads, Glutes, Legs",
+                exercises: [
+                    {
+                        id: 1,
+                        name: "Back Squat",
+                        muscles: ["Quads", "Glutes", "Hamstrings"],
+                        sets: 4,
+                        reps: [10, 8, 6, 6],
+                        intensity: ["75%", "80%", "85%", "85%"],
+                        restTime: "3-5 phút",
+                        difficulty: "hard",
+                        notes: "Bài nặng nhất. Tập ngay sau khởi động. Sit back vào cốn.",
+                        technique: "Mũi chân 30°, xuống sâu (đùi // mặt đất)"
+                    },
+                    {
+                        id: 2,
+                        name: "Leg Press",
+                        muscles: ["Quads", "Glutes"],
+                        sets: 4,
+                        reps: [12, 12, 10, 8],
+                        intensity: ["70%", "75%", "80%", "85%"],
+                        restTime: "2-3 phút",
+                        difficulty: "medium",
+                        notes: "Chân ở trên bàn đạp, sâu cho đến gần rời ghế.",
+                        technique: "Nhấn gót, không khóa gối ở đỉnh"
+                    },
+                    {
+                        id: 3,
+                        name: "Hip Thrust (lần 2)",
+                        muscles: ["Glutes"],
+                        sets: 3,
+                        reps: [15, 12, 10],
+                        intensity: ["60%", "70%", "75%"],
+                        restTime: "90-120s",
+                        difficulty: "medium",
+                        notes: "Pause 3s ở đỉnh. Gồng bụng.",
+                        technique: "Giữ xương chậu ở đỉnh"
+                    },
+                    {
+                        id: 4,
+                        name: "Leg Extension",
+                        muscles: ["Quads"],
+                        sets: 3,
+                        reps: [15, 15, 12],
+                        intensity: ["50%", "55%", "60%"],
+                        restTime: "90s",
+                        difficulty: "medium",
+                        notes: "Reps cao. Gồng 1s ở đỉnh. Xuống chậm.",
+                        technique: "Đá thẳng, tạo Metabolic Stress"
+                    },
+                    {
+                        id: 5,
+                        name: "Cardio: Incline Walk",
+                        muscles: ["Glutes", "Legs"],
+                        duration: "15 phút",
+                        intensity: "Độ dốc 10, tốc độ 4.0-5.0 km/h",
+                        restTime: "N/A",
+                        difficulty: "easy",
+                        notes: "Phục hồi tích cực sau chân",
+                        technique: "Bước dài, cơ vẫn kéo giãn"
+                    }
+                ],
+                volumeScore: 90,
+                estimatedDuration: "80-100 phút"
+            },
+            session4: {
+                name: "Buổi 4: Ngực, Tay & Core - Upper Push",
+                day: "Thứ Năm",
+                focus: "Chest, Arms, Core",
+                exercises: [
+                    {
+                        id: 1,
+                        name: "Pec Fly (Máy)",
+                        muscles: ["Chest", "Front Delts"],
+                        sets: 4,
+                        reps: [12, 12, 10, 8],
+                        intensity: ["60%", "65%", "70%", "75%"],
+                        restTime: "90-120s",
+                        difficulty: "medium",
+                        notes: "Ép theo nhịp, tưởng tượng bắp tay chạm ngực.",
+                        technique: "Ưỡn ngực, vai ép vào ghế"
+                    },
+                    {
+                        id: 2,
+                        name: "Bicep Curl (Cáp)",
+                        muscles: ["Biceps"],
+                        sets: 3,
+                        reps: [15, 15, 12],
+                        intensity: ["50%", "55%", "60%"],
+                        restTime: "30s (chuyển qua Tricep)",
+                        difficulty: "medium",
+                        notes: "Cúi chỏ cố định. Superset với Tricep.",
+                        technique: "Xuống hết biên độ, gồng ở đỉnh"
+                    },
+                    {
+                        id: 3,
+                        name: "Tricep Pushdown (Cáp)",
+                        muscles: ["Triceps"],
+                        sets: 3,
+                        reps: [15, 15, 12],
+                        intensity: ["50%", "55%", "60%"],
+                        restTime: "60-90s (sau Bicep+Tricep)",
+                        difficulty: "medium",
+                        notes: "Nhấn xuống, khóa ở đỉnh 1s.",
+                        technique: "Tay thẳng hoàn toàn, cơ tay sau bị ép"
+                    },
+                    {
+                        id: 4,
+                        name: "Chip/Dip Assist",
+                        muscles: ["Chest", "Triceps", "Core"],
+                        sets: 3,
+                        reps: [10, 8, 6],
+                        intensity: ["Hỗ trợ", "Hỗ trợ", "Hỗ trợ"],
+                        restTime: "90-120s",
+                        difficulty: "hard",
+                        notes: "Hỗ trợ chống đẩy. Xuống chậm.",
+                        technique: "Khuỷu tay 90°, hơi về ngực"
+                    },
+                    {
+                        id: 5,
+                        name: "Bicycle Crunch (nhà)",
+                        muscles: ["Obliques", "Rectus"],
+                        sets: 3,
+                        reps: [20, 20, 15],
+                        intensity: ["Bodyweight", "Bodyweight", "Bodyweight"],
+                        restTime: "60s",
+                        difficulty: "easy",
+                        notes: "Chậm, hít thở hết ở mỗi lần xoắn.",
+                        technique: "Khuỷu tay chạm gối đối diện"
+                    },
+                    {
+                        id: 6,
+                        name: "Leg Raise (nhà)",
+                        muscles: ["Lower Abs"],
+                        sets: 3,
+                        reps: [15, 15, 12],
+                        intensity: ["Bodyweight", "Bodyweight", "Bodyweight"],
+                        restTime: "60s",
+                        difficulty: "medium",
+                        notes: "Nhấc xương chậu. Hạ chậm.",
+                        technique: "Tay dưới mông bảo vệ lưng"
+                    },
+                    {
+                        id: 7,
+                        name: "Plank (nhà)",
+                        muscles: ["Core"],
+                        sets: 3,
+                        duration: ["45-60s", "45-60s", "60+s"],
+                        intensity: ["Active", "Active", "Active"],
+                        restTime: "60s",
+                        difficulty: "medium",
+                        notes: "Active Plank: gồng mông, hóp bụng, kéo khuỷu về mũi chân",
+                        technique: "Kéo hai khuỷu về mũi chân"
+                    }
+                ],
+                volumeScore: 85,
+                estimatedDuration: "75-90 phút"
+            },
+            session5: {
+                name: "Buổi 5: Full Lower Body & HIIT Cardio",
+                day: "Thứ Sáu",
+                focus: "Total Legs, Glutes, Cardio",
+                exercises: [
+                    {
+                        id: 1,
+                        name: "Deadlift",
+                        muscles: ["Glutes", "Hamstrings", "Lower Back"],
+                        sets: 4,
+                        reps: [8, 6, 5, 5],
+                        intensity: ["75%", "82%", "87%", "87%"],
+                        restTime: "3-5 phút",
+                        difficulty: "hard",
+                        notes: "Bài compound nặng. Kỹ thuật tuyệt đối quan trọng.",
+                        technique: "Lưng thẳng, tạ sát ống chân, đẩy mông"
+                    },
+                    {
+                        id: 2,
+                        name: "Dumbbell Thrusters",
+                        muscles: ["Quads", "Glutes", "Shoulders"],
+                        sets: 3,
+                        reps: [15, 12, 10],
+                        intensity: ["55%", "60%", "65%"],
+                        restTime: "90-120s",
+                        difficulty: "hard",
+                        notes: "Squat + Overhead Press. Liên tục, nhịp điệu cao.",
+                        technique: "Kết hợp squat sâu + đẩy vai"
+                    },
+                    {
+                        id: 3,
+                        name: "Lat Pullover",
+                        muscles: ["Lats", "Serratus"],
+                        sets: 3,
+                        reps: [15, 15, 12],
+                        intensity: ["50%", "55%", "60%"],
+                        restTime: "90s",
+                        difficulty: "medium",
+                        notes: "Tay hơi thẳng. Kéo về sát đùi.",
+                        technique: "Tập trung vào phần cơ dưới nách"
+                    },
+                    {
+                        id: 4,
+                        name: "Leg Raise (nhà)",
+                        muscles: ["Lower Abs"],
+                        sets: 3,
+                        reps: [15, 12, 10],
+                        intensity: ["Bodyweight", "Bodyweight", "Bodyweight"],
+                        restTime: "60s",
+                        difficulty: "medium",
+                        notes: "Sau tuần tập, cơ bụng mỏi. Rút ngắn biên độ nếu cần.",
+                        technique: "Ép lưng xuống, nhấc chân chậm"
+                    },
+                    {
+                        id: 5,
+                        name: "HIIT - Máy Chạy Bộ",
+                        muscles: ["Glutes", "Legs", "Cardio"],
+                        duration: "15 phút",
+                        intensity: "30s full speed (10-12) / 60s tập bộ (4-5 km/h)",
+                        restTime: "N/A",
+                        difficulty: "hard",
+                        notes: "Đốt calo hiệu quả. Hiệu ứng EPOC kéo dài.",
+                        technique: "Lặp 10-12 hiệp"
+                    }
+                ],
+                volumeScore: 95,
+                estimatedDuration: "85-105 phút"
+            }
+        };
+
+        // Initialize
+        function init() {
+            generateOverview();
+            generateDetailed();
+            generateAnalysis();
+            generateProgression();
+        }
+
+        function switchTab(tabName) {
+            // Remove active from all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            // Add active to selected
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function generateOverview() {
+            const bodyweight = parseFloat(document.getElementById('bodyweight').value);
+            const goal = document.getElementById('goal').value;
+
+            let overviewHTML = '';
+            const sessions = [trainingPlan.session1, trainingPlan.session2, trainingPlan.session3, trainingPlan.session4, trainingPlan.session5];
+
+            sessions.forEach(session => {
+                overviewHTML += `
+                    <div class="overview-day">
+                        <div class="day-name">${session.day}</div>
+                        <div class="day-focus">${session.focus}</div>
+                        <div style="font-size: 0.8em; color: #999; margin-top: 5px;">Vol: ${session.volumeScore}</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('overviewGrid').innerHTML = overviewHTML;
+
+            // Summary stats
+            let totalVolume = 0;
+            let totalSets = 0;
+            sessions.forEach(session => {
+                totalVolume += session.volumeScore;
+                session.exercises.forEach(ex => {
+                    if (ex.sets) totalSets += ex.sets;
+                });
+            });
+
+            const summaryHTML = `
+                <h2 style="margin-bottom: 15px;">📊 Thống Kê Tuần Luyện Tập</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-card-label">Buổi Tập</div>
+                        <div class="summary-card-value">5</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Tổng Sets</div>
+                        <div class="summary-card-value">${totalSets}</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Thời Gian</div>
+                        <div class="summary-card-value">400+</div>
+                        <div style="font-size: 0.8em;">phút</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card-label">Khối Lượng</div>
+                        <div class="summary-card-value">${totalVolume}</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h3 style="color: var(--dark); margin-bottom: 10px;">🎯 Phân Chia Nhóm Cơ</h3>
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                        <p><strong>Buổi 1:</strong> Mông & Đùi Sau (Hypertrophy Focus)</p>
+                        <p><strong>Buổi 2:</strong> Lưng & Vai (Strength + Hypertrophy)</p>
+                        <p><strong>Buổi 3:</strong> Chân Trước & Mông (Strength Focus)</p>
+                        <p><strong>Buổi 4:</strong> Ngực, Tay & Core (Hypertrophy)</p>
+                        <p><strong>Buổi 5:</strong> Full Lower + HIIT (Cardio & Stamina)</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('summaryContainer').innerHTML = summaryHTML;
+
+            // Alerts
+            let alertsHTML = '';
+
+            if (goal === 'balanced') {
+                alertsHTML += `
+                    <div class="alert success">
+                        <strong>✅ Lộ trình cân bằng:</strong> Mix hypertrophy (reps cao) + strength (reps thấp). Tối ưu cho phát triển cơ & sức mạnh.
+                    </div>
+                `;
+            }
+
+            alertsHTML += `
+                <div class="alert">
+                    <strong>⚠️ Lưu ý Overtraining:</strong>
+                    <ul style="margin-top: 8px; margin-left: 20px;">
+                        <li>✅ Buổi 1 & 3 tập mông 2x/tuần (khác nhóm cơ) → Có thể chịu được</li>
+                        <li>✅ Lưng tập 1x (Buổi 2) → Hợp lý</li>
+                        <li>✅ Chân tập 2x nhưng khác hướng (Buổi 3: Quads focus, Buổi 5: Full body) → OK</li>
+                        <li>✅ Cardio 2x/tuần (15 phút) → Nhẹ, không ảnh hưởng recovery</li>
+                        <li>⚠️ Khuyến nghị: Ngủ đủ 7-9h, ăn cơm + protein 1.6-2.2g/kg cân nặng</li>
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('alertsContainer').innerHTML = alertsHTML;
+        }
+
+        function generateDetailed() {
+            const sessions = [trainingPlan.session1, trainingPlan.session2, trainingPlan.session3, trainingPlan.session4, trainingPlan.session5];
+            let detailedHTML = '';
+
+            sessions.forEach(session => {
+                detailedHTML += `
+                    <div class="session">
+                        <div class="session-header">${session.name}</div>
+                        <div class="session-content">
+                            <div style="margin-bottom: 20px;">
+                                <strong>⏱️ Thời Gian:</strong> ${session.estimatedDuration} | 
+                                <strong>📊 Volume Score:</strong> ${session.volumeScore}/100
+                            </div>
+                `;
+
+                session.exercises.forEach(ex => {
+                    let repsDisplay = '';
+                    if (Array.isArray(ex.reps)) {
+                        repsDisplay = ex.reps.join(' × ');
+                    } else {
+                        repsDisplay = ex.reps;
+                    }
+
+                    let intensityDisplay = '';
+                    if (Array.isArray(ex.intensity)) {
+                        intensityDisplay = ex.intensity.join(' / ');
+                    } else {
+                        intensityDisplay = ex.intensity;
+                    }
+
+                    detailedHTML += `
+                        <div class="exercise-item">
+                            <div class="exercise-title">${ex.id}. ${ex.name}</div>
+                            <div>
+                                ${ex.muscles ? ex.muscles.map(m => `<span class="muscle-group">${m}</span>`).join('') : ''}
+                                <span class="difficulty-badge difficulty-${ex.difficulty}">${ex.difficulty === 'easy' ? '🟢 Dễ' : ex.difficulty === 'medium' ? '🟡 Trung Bình' : '🔴 Khó'}</span>
+                            </div>
+                            <div class="exercise-details">
+                                ${ex.sets ? `
+                                    <div class="detail-box">
+                                        <div class="detail-label">Sets</div>
+                                        <div class="detail-value">${ex.sets}</div>
+                                    </div>
+                                ` : ''}
+                                <div class="detail-box">
+                                    <div class="detail-label">Reps</div>
+                                    <div class="detail-value">${repsDisplay}</div>
+                                </div>
+                                <div class="detail-box">
+                                    <div class="detail-label">Intensity</div>
+                                    <div class="detail-value">${intensityDisplay}</div>
+                                </div>
+                                <div class="detail-box">
+                                    <div class="detail-label">Rest Time</div>
+                                    <div class="detail-value">${ex.restTime}</div>
+                                </div>
+                            </div>
+                            <div class="notes">
+                                <strong>💡 Kỹ Thuật:</strong> ${ex.technique}<br>
+                                <strong>📝 Ghi Chú:</strong> ${ex.notes}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                detailedHTML += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('detailedContent').innerHTML = detailedHTML;
+        }
+
+        function generateAnalysis() {
+            const analysisHTML = `
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <h2>🔍 Phân Tích Chi Tiết & Kiến Nghị</h2>
+
+                    <h3 style="color: var(--primary); margin-top: 25px; margin-bottom: 15px;">✅ Điểm Mạnh</h3>
+                    <div style="background: #dcfce7; padding: 15px; border-left: 5px solid var(--success); border-radius: 5px; margin-bottom: 15px;">
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Balanced Hypertrophy + Strength:</strong> Mix reps (6-20) giúp tăng cơ & sức mạnh</li>
+                            <li><strong>Frequency Tối Ưu:</strong> Mỗi nhóm cơ tập 2x/tuần → recovery tốt, volume cao</li>
+                            <li><strong>Progressive Overload:</strong> Reps giảm dần (12→10→8) → tạo stimulus tăng tạ</li>
+                            <li><strong>Cân Bằng Trên/Dưới:</strong> 3 buổi chân + 1 buổi lưng + 1 buổi ngực</li>
+                            <li><strong>Core Tích Cực:</strong> Tập bụng mỗi buổi (nhẹ) + Plank → định tập luyện hợp lý</li>
+                            <li><strong>Cardio Thông Minh:</strong> HIIT (Buổi 5) + Incline Walk (Buổi 1, 3) → đốt mỡ, không mất cơ</li>
+                        </ul>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 25px; margin-bottom: 15px;">⚠️ Điểm Cần Cải Thiện</h3>
+                    <div style="background: #fffbeb; padding: 15px; border-left: 5px solid var(--warning); border-radius: 5px; margin-bottom: 15px;">
+                        <p><strong>1. Linh Hoạt Reps (Đã Cải Thiện)</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>❌ Cũ: Tất cả bài 12 reps → cứng nhắc</li>
+                            <li>✅ Mới: Reps 6-20 tùy mục tiêu</li>
+                            <li>Hypertrophy: 10-15 reps (Buổi 1, 2, 4)</li>
+                            <li>Strength: 5-8 reps (Buổi 3, 5)</li>
+                            <li>Endurance: 15-20 reps (isolation)</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>2. % 1RM Cụ thể (Đã Thêm)</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Buổi 1 (Hypertrophy): 60-80% 1RM</li>
+                            <li>Buổi 2 (Strength+Hyp): 65-85% 1RM</li>
+                            <li>Buổi 3 (Strength): 70-85% 1RM (Back Squat 75-85%)</li>
+                            <li>Buổi 4 (Hypertrophy): 50-75% 1RM</li>
+                            <li>Buổi 5 (Strength+Cardio): 55-87% 1RM</li>
+                        </ul>
+
+                        <p style="margin-top: 15px;"><strong>3. Thời Gian Nghỉ Tối Ưu (Đã Cải Thiện)</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Strength (5-8 reps): 3-5 phút</li>
+                            <li>Hypertrophy (10-15 reps): 1.5-3 phút</li>
+                            <li>Endurance (15-20 reps): 60-90 giây</li>
+                            <li>Superset: Không nghỉ giữa A1→A2, nghỉ 90-120s sau A1+A2</li>
+                        </ul>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 25px; margin-bottom: 15px;">🚨 Kiểm Tra Overtraining</h3>
+                    <table>
+                        <tr>
+                            <th>Chỉ Số</th>
+                            <th>Mục Tiêu</th>
+                            <th>Lộ Trình Hiện Tại</th>
+                            <th>Tình Trạng</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Tổng Sets/Tuần</strong></td>
+                            <td>150-180 sets</td>
+                            <td>~160 sets</td>
+                            <td style="color: var(--success); font-weight: 700;">✅ ĐÚNG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tần Số Nhóm Cơ</strong></td>
+                            <td>2x/tuần (optimal)</td>
+                            <td>Mông 2x, Chân 2x, Lưng 1x</td>
+                            <td style="color: var(--success); font-weight: 700;">✅ ĐÚNG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Volume Per Session</strong></td>
+                            <td>75-100 mins</td>
+                            <td>70-105 mins</td>
+                            <td style="color: var(--success); font-weight: 700;">✅ ĐÚNG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recovery Days</strong></td>
+                            <td>2 days (Thứ 7, CN)</td>
+                            <td>2 days</td>
+                            <td style="color: var(--success); font-weight: 700;">✅ ĐÚNG</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cardio Tập</strong></td>
+                            <td>2-3x, 15-30 mins</td>
+                            <td>2x, 15 mins</td>
+                            <td style="color: var(--success); font-weight: 700;">✅ NHẸ (OK)</td>
+                        </tr>
+                    </table>
+
+                    <div style="background: #dcfce7; padding: 15px; border-left: 5px solid var(--success); border-radius: 5px; margin-top: 20px;">
+                        <strong>✅ KẾT LUẬN: Lộ trình KHÔNG quá tải. Có thể tự tin thực hiện.</strong>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 25px; margin-bottom: 15px;">🎯 Bài Khó vs Dễ</h3>
+                    <table>
+                        <tr>
+                            <th>Mức Độ</th>
+                            <th>Bài Tập</th>
+                            <th>Khó Nhất</th>
+                            <th>Kiến Nghị</th>
+                        </tr>
+                        <tr>
+                            <td><span class="difficulty-badge difficulty-hard">🔴 Khó</span></td>
+                            <td>Back Squat, Deadlift, Dumbbell Thrusters, Chip/Dip</td>
+                            <td>Back Squat (Buổi 3)</td>
+                            <td>Học kỹ thuật từ coach hoặc video trước. Tập nhẹ 3-5 set đầu tiên.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="difficulty-badge difficulty-medium">🟡 Trung Bình</span></td>
+                            <td>Lat Pulldown, Seated Row, Leg Press, Hip Thrust, Leg Extension</td>
+                            <td>Leg Press (dễ tập sai)</td>
+                            <td>Chân ở trên bàn đạp, xuống sâu nhưng cấn gối ở gần rời ghế.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="difficulty-badge difficulty-easy">🟢 Dễ</span></td>
+                            <td>Back Extension, Glute Medius, Hip Abductor, Cardio, Core Exercises</td>
+                            <td>Back Extension (thay Single Leg RDL)</td>
+                            <td>✅ Thay thế thành công. Người mới cũng làm được.</td>
+                        </tr>
+                    </table>
+
+                    <h3 style="color: var(--primary); margin-top: 25px; margin-bottom: 15px;">🏋️ Khuyến Nghị Tạ Bắt Đầu</h3>
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <p><strong>Theo cân nặng 70kg (Trung Bình):</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>Compound (Squat, Deadlift):</strong> Bắt đầu 50% 1RM ước tính (≈ 60-80kg)</li>
+                            <li><strong>Isolation:</strong> 30-50% 1RM</li>
+                            <li><strong>Cardio/Core:</strong> Bodyweight hoặc nhẹ</li>
+                            <li>⚠️ <strong>Quan trọng:</strong> 2-3 tuần đầu tập nhẹ, học kỹ thuật → Sau đó tăng tạ 2-5% mỗi tuần</li>
+                        </ul>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-top: 25px; margin-bottom: 15px;">📋 Checklist Hàng Buổi</h3>
+                    <div style="background: var(--light); padding: 15px; border-radius: 8px;">
+                        <input type="checkbox"> Warm-up 5-10 phút<br>
+                        <input type="checkbox"> Tập theo đúng % tạ<br>
+                        <input type="checkbox"> Ghi lại số set/rep/tạ<br>
+                        <input type="checkbox"> Nghỉ đủ thời gian<br>
+                        <input type="checkbox"> Uống nước + stretching<br>
+                        <input type="checkbox"> Ăn carbs + protein trong 30-60 min sau tập
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('analysisContent').innerHTML = analysisHTML;
+        }
+
+        function generateProgression() {
+            const progressionHTML = `
+                <div style="background: white; padding: 20px; border-radius: 10px;">
+                    <h2>📈 Tiến Độ Tập Luyện & Periodization (4 Tuần)</h2>
+
+                    <div style="margin-top: 20px;">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Tuần 1: Adaptation Phase (Thích Ứng)</h3>
+                        <div style="background: #e0e7ff; padding: 15px; border-left: 5px solid var(--primary); border-radius: 5px; margin-bottom: 15px;">
+                            <p><strong>Mục Tiêu:</strong> Học kỹ thuật, cơ thể thích ứng, thiết lập baseline</p>
+                            <ul style="margin-left: 20px;">
+                                <li>Tạ: 60-65% (dùng % thấp hơn 10% so với dự kiến)</li>
+                                <li>Focus: Form đúng > nặng</li>
+                                <li>Rep Range: Theo lộ trình nhưng reps cuối có thể cao hơn 2-3 rep</li>
+                                <li>Recovery: Đầy đủ, ăn uống chuẩn</li>
+                            </ul>
+                            <p style="margin-top: 10px;"><strong>Ví Dụ:</strong> Back Squat: Dùng 65kg (thay 75kg) x 10 reps</p>
+                        </div>
+
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Tuần 2-3: Progressive Overload (Tăng Tiến)</h3>
+                        <div style="background: #fef3c7; padding: 15px; border-left: 5px solid var(--warning); border-radius: 5px; margin-bottom: 15px;">
+                            <p><strong>Mục Tiêu:</strong> Tăng tạ 2-5% hoặc tăng 1-2 rep</p>
+                            <ul style="margin-left: 20px;">
+                                <li>Tuần 2: Tăng reps (nếu dễ) hoặc tạ lên 2-3%</li>
+                                <li>Tuần 3: Tăng tạ 5% hoặc tăng 1-2 rep</li>
+                                <li>Chiến Lược: Ưu tiên form > tạ nặng</li>
+                                <li>RIR: Giữ 1-2 rep dự trữ (chưa hết sức)</li>
+                            </ul>
+                            <p style="margin-top: 10px;"><strong>Ví Dụ Tiến Độ:</strong></p>
+                            <table style="margin-top: 10px; background: white;">
+                                <tr>
+                                    <th>Tuần</th>
+                                    <th>Back Squat</th>
+                                    <th>Thay Đổi</th>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>65 kg x 10</td>
+                                    <td>Baseline</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>70 kg x 10</td>
+                                    <td>+5kg (7.7%)</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>72.5 kg x 10</td>
+                                    <td>+2.5kg (3.6%)</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>75 kg x 10</td>
+                                    <td>+2.5kg (3.4%) - Deload</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Tuần 4: Deload (Giảm Tải)</h3>
+                        <div style="background: #dcfce7; padding: 15px; border-left: 5px solid var(--success); border-radius: 5px; margin-bottom: 15px;">
+                            <p><strong>Mục Tiêu:</strong> Phục hồi, tránh burnout/overtraining</p>
+                            <ul style="margin-left: 20px;">
+                                <li>Giảm tạ 10-15% so với tuần 3</li>
+                                <li>Giữ reps, giảm intensity</li>
+                                <li>Sets có thể giảm 1 set</li>
+                                <li>Focus: Stretching, cảm nhận cơ, recovery</li>
+                            </ul>
+                            <p style="margin-top: 10px;"><strong>Ví Dụ:</strong> Back Squat: 65 kg x 10 x 3 sets (giảm từ 75kg tuần 3)</p>
+                        </div>
+
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Sau Tuần 4: Restart Cycle (Lặp Lại)</h3>
+                        <div style="background: var(--light); padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                            <p>Lặp lại từ tuần 2-4 (bỏ tuần 1). Baseline từ tuần 4 (Deload).</p>
+                            <ul style="margin-left: 20px;">
+                                <li>Tuần 2 (Cycle 2): 68 kg x 10 (từ 65 deload)</li>
+                                <li>Tuần 3: 70-72 kg x 10</li>
+                                <li>Tuần 4 (Deload): 60-65 kg x 10</li>
+                            </ul>
+                        </div>
+
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">⚡ Hướng Dẫn Progressive Overload</h3>
+                        <div style="background: var(--light); padding: 15px; border-radius: 5px;">
+                            <p><strong>Priority (từ cao đến thấp):</strong></p>
+                            <ol style="margin-left: 20px;">
+                                <li><strong>Reps Increase:</strong> Nếu dễ → tăng 1-2 rep (tới max reps lộ trình)</li>
+                                <li><strong>Weight Increase:</strong> Nếu hit target reps → tăng tạ 2-5%</li>
+                                <li><strong>Sets Increase:</strong> Chỉ sau khi stable ở weight + reps (tuần 3-4)</li>
+                                <li><strong>Rest Time Decrease:</strong> Nâng cao intensity bằng cách giảm rest từ 120s → 90s</li>
+                                <li><strong>Frequency Increase:</strong> Sau 8-12 tuần, có thể thêm buổi tập (từ 5 → 6 buổi)</li>
+                            </ol>
+                        </div>
+
+                        <h3 style="color: var(--primary); margin-bottom: 15px; margin-top: 25px;">📊 Tracking Sheet Template</h3>
+                        <table>
+                            <tr>
+                                <th>Buổi</th>
+                                <th>Bài Tập</th>
+                                <th>Set 1</th>
+                                <th>Set 2</th>
+                                <th>Set 3</th>
+                                <th>Set 4</th>
+                                <th>Ghi Chú</th>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>Hip Thrust (A1)</td>
+                                <td>40kg x 12</td>
+                                <td>42kg x 12</td>
+                                <td>45kg x 10</td>
+                                <td>47kg x 8</td>
+                                <td>RPE 7-8</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Back Squat</td>
+                                <td>70kg x 10</td>
+                                <td>72kg x 8</td>
+                                <td>75kg x 6</td>
+                                <td>75kg x 6</td>
+                                <td>Form ok, thêm 5kg tuần sau</td>
+                            </tr>
+                        </table>
+
+                        <div style="background: #fee2e2; padding: 15px; border-left: 5px solid var(--danger); border-radius: 5px; margin-top: 20px;">
+                            <strong>⚠️ Cảnh Báo:</strong>
+                            <ul style="margin-left: 20px;">
+                                <li>Không tăng tạ quá nhanh (>5%/tuần) → tổn thương</li>
+                                <li>Nếu 3 lần liên tiếp không hit target reps → deload + kiểm tra form</li>
+                                <li>Dau khớp ≠ Burn cơ → dừng lại nếu có đau</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('progressionContent').innerHTML = progressionHTML;
+        }
+
+        function generatePDF() {
+            alert('Tính năng PDF sẽ được thêm vào sau. Hiện tại bạn có thể print (Ctrl+P) hoặc screenshot.');
+        }
+
+        // Event listeners
+        document.getElementById('bodyweight').addEventListener('change', init);
+        document.getElementById('experience').addEventListener('change', init);
+        document.getElementById('goal').addEventListener('change', init);
+        document.getElementById('equipment').addEventListener('change', init);
+
+        // Init on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>

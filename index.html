@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn Thể hình & Vận động Chuyên Nghiệp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            background: white;
+            color: #667eea;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        section {
+            background: white;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .content-block h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .content-block ul, .content-block ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .content-block li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+
+        .content-block strong {
+            color: #764ba2;
+        }
+
+        .research-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 10px 10px 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .research-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .video-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-card-content {
+            padding: 20px;
+        }
+
+        .video-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .video-card p {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .video-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .video-link:hover {
+            background: #764ba2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+
+        .highlight strong {
+            color: #856404;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: scale(1.05);
+        }
+
+        .resource-card h4 {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        .blockquote {
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: center;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>💪 Hướng dẫn Thể hình & Vận động Chuyên Nghiệp</h1>
+        <p>Kiến thức khoa học về phát triển cơ bắp, lực mạnh và sức bền</p>
+    </header>
+
+    <div class="container">
+        <nav>
+            <a href="#" onclick="showSection('fatigue'); return false;">Mỏi vs Failure</a>
+            <a href="#" onclick="showSection('rest'); return false;">Thời gian Nghỉ</a>
+            <a href="#" onclick="showSection('exercises'); return false;">Bài Tập & Hướng dẫn</a>
+            <a href="#" onclick="showSection('videos'); return false;">Video Giáo dục</a>
+            <a href="#" onclick="showSection('resources'); return false;">Tài Nguyên Bổ trợ</a>
+        </nav>
+
+        <!-- Section 1: Mỏi vs Failure -->
+        <section id="fatigue" class="active">
+            <h2>🔍 Phân biệt Mỏi Tạm thời vs Failure Thật sự</h2>
+
+            <div class="content-block">
+                <h3>1. "Mỏi nhưng chưa Fail"</h3>
+                <p><strong>Bạn cảm thấy:</strong></p>
+                <ul>
+                    <li>Cơ rất rát</li>
+                    <li>Khó chịu</li>
+                    <li>Rep chậm lại</li>
+                </ul>
+                <p>Nhưng nếu cố thêm hoặc nghỉ 10–20 giây, bạn vẫn hoàn thành được rep.</p>
+                <div class="blockquote">
+                    <strong>Temporary Fatigue (Mỏi tạm thời)</strong> - Nghỉ ngắn vẫn rất hiệu quả.
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h3>2. "Failure Thật sự"</h3>
+                <p><strong>Một rep được xem là failure khi:</strong></p>
+                <div class="blockquote">
+                    Bạn cố hết sức với kỹ thuật đúng nhưng không thể hoàn thành pha concentric.
+                </div>
+                <p><strong>Ví dụ:</strong></p>
+                <ul>
+                    <li>Đẩy tạ lên được vài cm rồi dừng lại</li>
+                    <li>Tạ không tiếp tục đi lên dù đã nỗ lực tối đa</li>
+                </ul>
+                <p>Đó là: <strong>Momentary Muscular Failure</strong></p>
+            </div>
+
+            <div class="content-block">
+                <h3>3. Sau Failure, Nghỉ Ngắn Vẫn Có Tác Dụng Không?</h3>
+                <p><strong>Có, nhưng không "xóa" failure.</strong></p>
+                <p><strong>Ví dụ:</strong></p>
+                <ul>
+                    <li>Bạn fail ở rep 10</li>
+                    <li>Nghỉ 15–20 giây</li>
+                    <li>Bạn có thể làm thêm 1–3 rep nữa</li>
+                </ul>
+                <p>Đây chính là kỹ thuật: <strong>Rest-Pause Training</strong></p>
+            </div>
+
+            <div class="content-block">
+                <h3>4. Failure Không Có Nghĩa Là Cơ "Hết Sạch Năng Lượng"</h3>
+                <div class="blockquote">
+                    Failure chỉ có nghĩa rằng: tại thời điểm đó, lực tạo ra không đủ để hoàn thành rep.
+                </div>
+                <p><strong>Sau vài giây:</strong></p>
+                <ul>
+                    <li>Phosphocreatine hồi phục một phần</li>
+                    <li>Cảm giác mỏi giảm</li>
+                    <li>Hệ thần kinh phục hồi phần nào</li>
+                </ul>
+                <p>Do đó bạn vẫn có thể tạo thêm vài rep.</p>
+            </div>
+
+            <div class="content-block">
+                <h3>5. Ví Dụ Thực Tế</h3>
+                <p><strong>Bạn curl 30 kg:</strong></p>
+                <ul>
+                    <li><strong>Rep 8:</strong> rất nặng</li>
+                    <li><strong>Rep 9:</strong> tạ đi nửa đường rồi đứng lại → fail</li>
+                </ul>
+                <p><strong>Nghỉ 15 giây:</strong> Có thể làm thêm 1–2 rep</p>
+                <p><strong>Nghỉ 2–3 phút:</strong> Có thể gần như phục hồi để thực hiện thêm nhiều rep hơn</p>
+            </div>
+
+            <div class="content-block">
+                <h3>6. Khi Nào Nghỉ Ngắn Không Còn Giúp Nhiều?</h3>
+                <p><strong>Nếu:</strong></p>
+                <ul>
+                    <li>Bạn đã rest-pause nhiều lần</li>
+                    <li>Phosphocreatine chưa kịp phục hồi đủ</li>
+                    <li>Fatigue thần kinh và cơ học tích lũy cao</li>
+                </ul>
+                <p>Thì mỗi lần nghỉ sẽ chỉ giúp thêm rất ít rep hoặc không thêm rep nào.</p>
+            </div>
+
+            <div class="highlight">
+                <h3>📌 Kết Luận</h3>
+                <p><strong>Đúng, khi bạn cố tối đa mà tạ không thể đi hết biên độ với kỹ thuật chuẩn, đó là failure thật sự.</strong> Tuy nhiên, nghỉ ngắn 10–20 giây vẫn có thể giúp hồi phục một phần để thực hiện thêm vài rep nữa. Vì vậy, failure không có nghĩa là "nghỉ không còn tác dụng", mà chỉ là tại thời điểm đó bạn không thể hoàn thành rep.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Thời gian Nghỉ -->
+        <section id="rest">
+            <h2>⏱️ Thời Gian Nghỉ Giữa Các Hiệp (Inter-set Rest Intervals)</h2>
+
+            <div class="content-block">
+                <h3>Quy Luật Cốt Lõi</h3>
+                <p>Có rất nhiều nghiên cứu về thời gian nghỉ giữa các hiệp, và kết luận chung là:</p>
+                <div class="blockquote">
+                    <strong>Thời gian nghỉ tối ưu phụ thuộc vào mục tiêu (sức mạnh, hypertrophy, sức bền), mức tải (%1RM), và mức độ nỗ lực của từng set.</strong>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h4>Tập Nhẹ, Chưa Gần Failure</h4>
+                <p>Nếu bạn dùng tạ nhẹ và dừng khi còn khá nhiều rep dự trữ (RIR cao), fatigue thấp nên:</p>
+                <ul>
+                    <li>Chỉ cần nghỉ ngắn hơn</li>
+                    <li>Hiệu suất các set sau vẫn ổn</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h4>Tập Nặng Đến Rất Nặng</h4>
+                <p>Nếu dùng tải lớn (≥85% 1RM) hoặc tập sát failure:</p>
+                <ul>
+                    <li>Phosphocreatine cạn nhiều</li>
+                    <li>Thần kinh mệt hơn</li>
+                    <li>Cần nghỉ dài hơn để duy trì lực</li>
+                </ul>
+            </div>
+
+            <h3>Khuyến Nghị Theo Mục Tiêu</h3>
+
+            <div class="content-block">
+                <h4>Max Strength (1–5 reps, tải nặng)</h4>
+                <ul>
+                    <li><strong>Nghỉ:</strong> 3–5 phút, đôi khi lâu hơn</li>
+                    <li><strong>Mục tiêu:</strong> Phục hồi gần hoàn toàn để tạo lực tối đa</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h4>Hypertrophy (6–20 reps)</h4>
+                <ul>
+                    <li><strong>Nghỉ:</strong> 1–3 phút</li>
+                    <li><strong>Lưu ý:</strong> Bài compound hoặc rất nặng thường hiệu quả hơn với 2–3 phút</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h4>Muscular Endurance</h4>
+                <ul>
+                    <li><strong>Nghỉ:</strong> 30–90 giây</li>
+                </ul>
+            </div>
+
+            <h3>Nghiên Cứu Nổi Bật</h3>
+
+            <div class="content-block">
+                <h4>Brad Schoenfeld và cộng sự (2016)</h4>
+                <p>So sánh nghỉ 1 phút và 3 phút trong chương trình hypertrophy. <strong>Nhóm nghỉ 3 phút</strong> đạt tăng cơ và sức mạnh tốt hơn, một phần do duy trì được tổng volume cao hơn.</p>
+            </div>
+
+            <div class="content-block">
+                <h4>NSCA Position Stand</h4>
+                <p><a href="https://www.nsca.com" target="_blank" class="research-link">National Strength and Conditioning Association (NSCA)</a> khuyến nghị:</p>
+                <ul>
+                    <li><strong>Strength:</strong> 2–5 phút</li>
+                    <li><strong>Endurance:</strong> 30–90 giây</li>
+                    <li><strong>Hypertrophy:</strong> 1–2 phút hoặc hơn tùy mức tải</li>
+                </ul>
+            </div>
+
+            <h3>Chỉ Báo Thực Tế Tốt Nhất</h3>
+
+            <div class="highlight">
+                <p><strong>Nếu set sau:</strong></p>
+                <ul>
+                    <li>Giảm rep mạnh</li>
+                    <li>Tốc độ tạ giảm đáng kể</li>
+                    <li>Kỹ thuật xuống rõ rệt</li>
+                </ul>
+                <p>→ Bạn chưa nghỉ đủ</p>
+
+                <p><strong>Nếu hiệu suất gần giữ nguyên:</strong></p>
+                <p>→ Thời gian nghỉ phù hợp</p>
+            </div>
+
+            <h3>Bảng Tóm Tắt Thời Gian Nghỉ</h3>
+
+            <table>
+                <tr>
+                    <th>Mức Độ</th>
+                    <th>Tải</th>
+                    <th>Nghỉ Gợi Ý</th>
+                </tr>
+                <tr>
+                    <td>Nhẹ, chưa mệt</td>
+                    <td>RIR cao</td>
+                    <td>30–90 giây</td>
+                </tr>
+                <tr>
+                    <td>Hypertrophy chuẩn</td>
+                    <td>6–20 reps gần failure</td>
+                    <td>1–3 phút</td>
+                </tr>
+                <tr>
+                    <td>Nặng</td>
+                    <td>3–6 reps</td>
+                    <td>3–5 phút</td>
+                </tr>
+                <tr>
+                    <td>Siêu nặng</td>
+                    <td>1–3 reps hoặc max isometric</td>
+                    <td>4–6+ phút</td>
+                </tr>
+            </table>
+
+            <div class="highlight">
+                <h3>📌 Kết Luận Cho Phong Cách HIT</h3>
+                <p>Vì bạn thường <strong>tập rất nặng, sát failure, ưu tiên sức mạnh</strong>, nên:</p>
+                <ul>
+                    <li><strong>Compound nặng:</strong> 3–5 phút</li>
+                    <li><strong>Isolation nặng:</strong> 2–4 phút</li>
+                    <li><strong>Rest-pause:</strong> Chỉ dùng khi có chủ đích</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 3: Bài Tập & Hướng Dẫn -->
+        <section id="exercises">
+            <h2>🏋️ Bài Tập & Hướng Dẫn Chi Tiết</h2>
+
+            <div class="content-block">
+                <h3>📚 Nghiên Cứu Về Ngưỡng Tập Luyện</h3>
+                <p>Để hiểu rõ hơn về volume landmarks (ngưỡng tập luyện) và cách xác định khối lượng tập luyện tối ưu cho mục tiêu của bạn:</p>
+                <a href="https://arvo.guru/resources/volume-landmarks?utm_source=chatgpt.com" target="_blank" class="research-link">📖 Đọc tài liệu về Volume Landmarks</a>
+            </div>
+
+            <div class="content-block">
+                <h3>Hướng Dẫn Các Bài Tập Chính</h3>
+                
+                <h4>Single Leg RDL & Romanian Deadlift - Bài Tập Khó Cho Người Mới</h4>
+                <p>Những bài tập này rất hiệu quả nhưng khá khó cho người mới bắt đầu, đặc biệt là nhóm mông.</p>
+                <p><strong>Giải pháp thay thế:</strong> Back Extension</p>
+                <ul>
+                    <li>Dễ học hơn và an toàn hơn cho người mới</li>
+                    <li>Vẫn kích thích cơ mông và cơ lưng dưới hiệu quả</li>
+                    <li>Giảm yêu cầu cân bằng và linh hoạt</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=JHk3DLOtpxQ" target="_blank" class="research-link">▶️ Video hướng dẫn Back Extension</a>
+            </div>
+
+            <div class="content-block">
+                <h3>Leg Press - Bài Tập Dễ Tập Sai</h3>
+                <p>Leg Press là bài tập compound tuyệt vời cho phát triển cơ đùi, nhưng rất dễ tập sai kỹ thuật.</p>
+                <p><strong>Những lỗi phổ biến:</strong></p>
+                <ul>
+                    <li>Đặt chân quá cao trên nền máy</li>
+                    <li>Ghế ngồi quá gần hoặc quá xa</li>
+                    <li>Gối vượt quá ngón chân</li>
+                    <li>Mông không chạm vào ghế</li>
+                    <li>Không kiểm soát tốc độ hạ xuống</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=DkTpJrwpj5Y" target="_blank" class="research-link">▶️ Video chi tiết kỹ thuật Leg Press</a>
+            </div>
+
+            <div class="content-block">
+                <h3>Tiêu Chí Chọn Trọng Lượng</h3>
+                <p>Chọn trọng lượng phù hợp là yếu tố then chốt trong tập luyện hiệu quả:</p>
+                <a href="https://youtu.be/NuR4EJzxfTY?si=fVUHjhC-g49GKF6K" target="_blank" class="research-link">▶️ Nghiên cứu về mức tạ sử dụng</a>
+            </div>
+
+            <div class="highlight">
+                <h3>💡 Các Yếu Tố Quan Trọng Khi Chọn Bài Tập:</h3>
+                <ul>
+                    <li><strong>Kỹ thuật:</strong> Luôn ưu tiên kỹ thuật đúng trước trọng lượng</li>
+                    <li><strong>Linh hoạt:</strong> Nếu gặp khó khăn với bài tập nào, có thể thay thế bằng bài tương đương</li>
+                    <li><strong>Tiến độ:</strong> Tăng trọng lượng dần dần khi bạn đã thành thạo kỹ thuật</li>
+                    <li><strong>Phục hồi:</strong> Đảm bảo thời gian nghỉ đủ giữa các set</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 4: Video Giáo Dục -->
+        <section id="videos">
+            <h2>📹 Video Giáo Dục & Hướng Dẫn</h2>
+
+            <div class="video-container">
+                <div class="video-card">
+                    <div class="video-card-content">
+                        <h4>🏋️ Kỹ Thuật Leg Press</h4>
+                        <p>Hướng dẫn chi tiết về cách thực hiện leg press với kỹ thuật chính xác, tránh các lỗi phổ biến.</p>
+                        <a href="https://www.youtube.com/watch?v=DkTpJrwpj5Y" target="_blank" class="video-link">Xem Video</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-card-content">
+                        <h4>🏋️ Back Extension - Bài Tập Thay Thế</h4>
+                        <p>Hướng dẫn thực hiện back extension một cách an toàn và hiệu quả cho người mới bắt đầu.</p>
+                        <a href="https://www.youtube.com/watch?v=JHk3DLOtpxQ" target="_blank" class="video-link">Xem Video</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-card-content">
+                        <h4>📊 Thâm Hụt Calo Cho Giảm Cân</h4>
+                        <p>Hiểu rõ hơn về khái niệm thâm hụt calo và cách áp dụng hiệu quả trong chương trình giảm cân.</p>
+                        <a href="https://www.youtube.com/watch?v=zT1GmwTidRU" target="_blank" class="video-link">Xem Video</a>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-card-content">
+                        <h4>⚖️ Chọn Trọng Lượng Phù Hợp</h4>
+                        <p>Nghiên cứu khoa học về việc lựa chọn mức tạ (weight) để đạt được kết quả tối ưu.</p>
+                        <a href="https://youtu.be/NuR4EJzxfTY?si=fVUHjhC-g49GKF6K" target="_blank" class="video-link">Xem Video</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Tài Nguyên Bổ Trợ -->
+        <section id="resources">
+            <h2>📚 Tài Nguyên Bổ Trợ & Công Cụ</h2>
+
+            <div class="content-block">
+                <h3>Các Nguồn Tài Liệu Hữu Ích</h3>
+                <p>Dưới đây là các tài nguyên chuyên môn giúp bạn hiểu sâu hơn về giải phẫu, sinh lý học, và các khía cạnh khác của thể hình.</p>
+            </div>
+
+            <div class="resource-grid">
+                <a href="https://arvo.guru/resources/volume-landmarks?utm_source=chatgpt.com" target="_blank" class="resource-card">
+                    <h4>📖 Volume Landmarks</h4>
+                    <p>Tài liệu chi tiết về ngưỡng tập luyện và khối lượng tối ưu cho mỗi nhóm cơ.</p>
+                </a>
+
+                <a href="https://anatomy.biodigital.com/?utm_source=chatgpt.com" target="_blank" class="resource-card">
+                    <h4>🔬 Giải Phẫu 3D - BioDigital</h4>
+                    <p>Mô hình giải phẫu 3D tương tác giúp hiểu rõ cấu trúc cơ, xương và các hệ thống khác.</p>
+                </a>
+
+                <a href="https://www.nsca.com" target="_blank" class="resource-card">
+                    <h4>🏛️ NSCA</h4>
+                    <p>National Strength and Conditioning Association - Tổ chức tiên phong trong đào tạo thể hình và điều kiện thể chất.</p>
+                </a>
+            </div>
+
+            <div class="content-block">
+                <h3>Cách Sử Dụng Các Tài Nguyên Này</h3>
+                <ul>
+                    <li><strong>Volume Landmarks:</strong> Sử dụng để xác định khối lượng tập luyện tối ưu cho mục tiêu của bạn</li>
+                    <li><strong>BioDigital Anatomy:</strong> Visualize cơ và hiểu biết về các bài tập tác động lên những phần nào</li>
+                    <li><strong>NSCA:</strong> Tham khảo các hướng dẫn chuyên môn về thời gian nghỉ, mục tiêu tập luyện và kế hoạch huấn luyện</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <h3>📌 Ghi Chú Quan Trọng</h3>
+                <p>Những tài nguyên này dựa trên <strong>nghiên cứu khoa học</strong> và được công nhận rộng rãi trong cộng đồng thể hình chuyên nghiệp. Hãy sử dụng chúng để:</p>
+                <ul>
+                    <li>Nâng cao kiến thức về sinh lý cơ</li>
+                    <li>Cải thiện kỹ thuật thực hiện bài tập</li>
+                    <li>Tối ưu hóa chương trình tập luyện</li>
+                    <li>Tránh chấn thương</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Hướng Dẫn Thể Hình Chuyên Nghiệp | Dựa trên Nghiên Cứu Khoa Học</p>
+        <p>Luôn tham khảo ý kiến chuyên gia hoặc huấn luyện viên trước khi bắt đầu chương trình tập luyện mới.</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Set initial section as active
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('fatigue');
+        });
+    </script>
+</body>
+</html>

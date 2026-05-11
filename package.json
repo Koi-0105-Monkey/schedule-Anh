@@ -1,0 +1,20 @@
+{
+  "name": "fitness-training-plan",
+  "version": "1.0.0",
+  "description": "Interactive fitness training program with progressive overload tracking",
+  "main": "index.js",
+  "scripts": {
+    "start": "python -m http.server 3000",
+    "build": "echo 'No build needed for static site'",
+    "deploy": "vercel"
+  },
+  "keywords": [
+    "fitness",
+    "training",
+    "workout",
+    "gym",
+    "progressive-overload"
+  ],
+  "author": "Fitness Expert",
+  "license": "MIT"
+}
